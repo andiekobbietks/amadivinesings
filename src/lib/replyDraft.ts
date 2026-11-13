@@ -52,6 +52,12 @@ export const templateDraft = (request: BookingRequest) => {
   return `Hi ${first},\n\n${body}\n\nTake the leap,\nAnna\nAmadivine.`;
 };
 
+/** Force an owner-confirmation marker into every AI draft for unverified commercial details. */
+export const requireConfirmationPlaceholder = (draft: string) =>
+  hasUnresolvedPlaceholder(draft)
+    ? draft
+    : `${draft.trim()}\n\nPricing, dates and availability: [Anna to confirm].`;
+
 export const hasUnresolvedPlaceholder = (draft: string) =>
   /\[\s*anna\s+to\s+confirm\s*\]/i.test(draft);
 
