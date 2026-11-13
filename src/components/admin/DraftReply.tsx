@@ -4,6 +4,7 @@ import {
   buildMessages,
   canOpenReply,
   mailtoFor,
+  requireConfirmationPlaceholder,
   templateDraft,
   type BookingRequest,
 } from "@/lib/replyDraft";
@@ -57,7 +58,7 @@ const DraftReply = ({ request }: { request: BookingRequest }) => {
         max_tokens: 300,
       });
       const generated = result.choices[0]?.message?.content?.trim();
-      setDraft(generated || templateDraft(request));
+      setDraft(requireConfirmationPlaceholder(generated || templateDraft(request)));
       setStatus(
         generated
           ? "Draft generated on this device. Booking details were not sent to an AI service."
