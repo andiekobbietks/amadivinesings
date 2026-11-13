@@ -42,14 +42,8 @@ const getEngine = (onProgress: (message: string) => void) => {
   return enginePromise;
 };
 
-const promptText = (request: BookingRequest) => {
-  const [system, user] = buildMessages(request);
-  return `${system.content}
-
-${user.content}
-
-Return only the email body. Never invent prices, dates or availability.`;
-};
+const promptMessages = (request: BookingRequest) => buildMessages(request);
+let nativePromptAbortController: AbortController | null = null;
 
 /** Chrome's native Prompt API uses Gemini Nano locally when the browser exposes it. */
 const draftWithChromeAI = async (
