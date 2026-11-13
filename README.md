@@ -78,6 +78,10 @@ The admin reply helper uses WebLLM and WebGPU to run a small language model on t
 
 Booking details are read by the authenticated admin interface and passed to the local model in the browser. The model files are downloaded separately; the booking content is not sent to an external AI inference service by this feature. The reply is only a draft. Anna must edit/review it, resolve every `[Anna to confirm]` marker and explicitly approve before the browser opens a pre-addressed `mailto:` message in her email application. The website does not send the email itself.
 
+## On-device AI providers
+
+The booking-reply assistant prefers Chrome's built-in Prompt API (Gemini Nano) when the browser exposes it, then falls back to the existing WebLLM Llama 3.2 1B WebGPU model, and finally to a deterministic local template. A separate **Test LiteRT-LM (experimental)** control lets the owner explicitly benchmark Google's browser LLM runtime with Gemma 4 E2B; it is not automatically downloaded or inserted into the fallback chain because of its larger memory and model-download requirements. No hosted inference fallback is used. Provider limitations, privacy boundaries and a repeatable model benchmark plan are documented in [docs/ai/ON_DEVICE_AI.md](docs/ai/ON_DEVICE_AI.md). Gemini Nano is not available on every Chrome/device combination, and these local models do not claim parity with a large hosted Gemini model.
+
 ## Owner access (prototype)
 
 The hidden keyboard knock is `amadivine2026`. It opens the `/e` gate. The secondary gate passphrase is currently `AmaDivine!Voice-2026-Period`. After passing that gate, sign in with the authorised owner's Supabase email/password; the account must have the `admin` role. The keyboard knock and client-side passphrase are concealment/convenience only, not security boundaries: their logic and password hash ship in browser code and can be inspected or bypassed. Protect real access with Supabase authentication, server-side policies/RLS and the admin-role check. Change the gate passphrase by generating a new SHA-256 digest and updating `HASH` in `src/pages/Gate.tsx`; never reuse the owner's Supabase password.
