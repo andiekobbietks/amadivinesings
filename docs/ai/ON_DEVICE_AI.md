@@ -12,6 +12,8 @@ The prototype currently attempts these providers in order:
 2. **WebLLM / Llama 3.2 1B** — loaded lazily only if Chrome's native provider is unavailable or fails. It uses WebGPU and downloads model assets on first use. Device memory, browser and driver constraints can make it unavailable, especially on integrated graphics and 8 GB systems.
 3. **Deterministic template** — used if neither local model can run. This keeps the booking workflow available without AI.
 
+LiteRT-LM is available as a separate, explicit experimental test in the admin draft interface. It is not in the automatic fallback chain because its supported Gemma 4 E2B browser model can require a substantial model download and WebGPU memory. The owner must deliberately select **Test LiteRT-LM (experimental)** to attempt it.
+
 There is deliberately **no cloud fallback**, API key, remote inference endpoint, Firebase AI Logic, or external model provider in this feature.
 
 ## Privacy and approval boundary
@@ -42,11 +44,18 @@ The native API is best treated as a convenient local provider, not as an asserti
 
 WebLLM uses WebGPU in the browser. The current Llama 3.2 1B quantised model is relatively small, but its memory requirement is only part of the total browser/runtime footprint. Integrated graphics share system memory. An 8 GB machine, particularly with little free memory, may fail to initialise the model or may be too slow for practical use.
 
-### LiteRT.js, Granite and Liquid AI
+### LiteRT.js and LiteRT-LM
 
-These are candidates for a future measured evaluation, not enabled providers in this build:
+LiteRT is now included as an opt-in experiment for text generation through **LiteRT-LM Web (JavaScript)**, which is distinct from the lower-level LiteRT.js runtime for `.tflite` inference. The experimental route uses the documented `@litert-lm/core` browser module from jsDelivr and the `litert-community/gemma-4-E2B-it-litert-lm` model. It checks for WebGPU, streams the response locally, and displays elapsed generation time plus prefill/decode rates when the runtime reports them.
 
-- **LiteRT.js** is a browser inference runtime using WebAssembly and hardware acceleration paths. It requires a compatible model artifact and tested text-generation implementation. It is not a drop-in loader for arbitrary GGUF files.
+Important constraints:
+- The model is loaded only after an owner explicitly clicks the test button; it is not automatically downloaded during ordinary drafting.
+- The first run downloads the browser runtime and model from their distribution hosts. This is a model-asset download, not a booking-content inference request.
+- The browser model requires WebGPU. There is no guaranteed CPU fallback in this integration. A WebGPU adapter check is necessary but does not prove the model will fit in memory or initialise successfully.
+- Gemma 4 E2B is a materially larger workload than the existing 1B WebLLM option. On an 8 GB machine with integrated graphics and low free memory, expect possible allocation failure, tab instability or very slow generation. Do not use the test while other memory-heavy applications are open.
+- This is an experimental CDN-loaded integration, not a production guarantee. Before enabling it for routine use, pin a tested package version, self-host the WASM/runtime assets, verify model licensing/availability, and test the production origin.
+
+**LiteRT.js** itself remains useful for compatible `.tflite` perception/embedding models; it is not a drop-in loader for arbitrary GGUF files or the same API as LiteRT-LM. The two runtimes should not be conflated.
 - **Granite** model availability does not imply browser compatibility. A suitable small model must have a browser-compatible format, tokenizer, licence and runtime path, then pass quality and memory testing.
 - **Liquid AI** models likewise need a compatible distributable artifact and a supported browser runtime. Native/mobile model packaging cannot be assumed to work directly in a browser.
 - Other candidates should be evaluated on the same task set and hardware rather than selected by parameter count or marketing claims.
