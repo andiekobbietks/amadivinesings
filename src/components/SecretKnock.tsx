@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
-const SEQUENCE = "tgs2026";
+const SEQUENCE = "amadivine2026";
 
 const SecretKnock = () => {
   const buffer = useRef("");

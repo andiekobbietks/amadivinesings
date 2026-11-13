@@ -6,9 +6,12 @@ import { Instagram, ExternalLink } from "lucide-react";
 
 const platformFilters = ["all", "instagram", "tiktok", "pinterest"] as const;
 
+type InstagramWindow = Window & {
+  instgrm?: { Embeds?: { process?: () => void } };
+};
+
 /** Extract Instagram embed URL from a post URL */
 const getInstagramEmbedUrl = (url: string) => {
-  // Convert https://www.instagram.com/thegurlstylez_/p/CODE/ → https://www.instagram.com/p/CODE/embed
   const match = url.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel)\/([^/?]+)/);
   if (match) return `https://www.instagram.com/p/${match[1]}/embed`;
   return null;
@@ -18,7 +21,6 @@ const getInstagramEmbedUrl = (url: string) => {
 const getTikTokEmbedUrl = (url: string) => {
   const match = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/);
   if (match) return `https://www.tiktok.com/embed/v2/${match[1]}`;
-  // For photo posts
   const photoMatch = url.match(/tiktok\.com\/@[^/]+\/photo\/(\d+)/);
   if (photoMatch) return `https://www.tiktok.com/embed/v2/${photoMatch[1]}`;
   return null;
@@ -36,9 +38,8 @@ const EmbedGallery = ({ featuredOnly = false }: { featuredOnly?: boolean }) => {
     },
   });
 
-  // Load Instagram embed script
   useEffect(() => {
-    if (embeds?.some((e) => e.platform === "instagram")) {
+    if (embeds?.some((embed) => embed.platform === "instagram")) {
       const existing = document.querySelector('script[src*="instagram.com/embed.js"]');
       if (!existing) {
         const script = document.createElement("script");
@@ -46,14 +47,14 @@ const EmbedGallery = ({ featuredOnly = false }: { featuredOnly?: boolean }) => {
         script.async = true;
         document.body.appendChild(script);
       } else {
-        (window as any).instgrm?.Embeds?.process();
+        (window as InstagramWindow).instgrm?.Embeds?.process?.();
       }
     }
   }, [embeds]);
 
-  const filtered = embeds?.filter((e) => {
-    if (featuredOnly && !e.featured) return false;
-    if (filter !== "all" && e.platform !== filter) return false;
+  const filtered = embeds?.filter((embed) => {
+    if (featuredOnly && !embed.featured) return false;
+    if (filter !== "all" && embed.platform !== filter) return false;
     return true;
   });
 
@@ -61,33 +62,32 @@ const EmbedGallery = ({ featuredOnly = false }: { featuredOnly?: boolean }) => {
 
   return (
     <div>
-      {/* Filter chips */}
       {!featuredOnly && (
         <div className="flex gap-2 justify-center mb-8">
-          {platformFilters.map((p) => (
+          {platformFilters.map((platform) => (
             <button
-              key={p}
-              onClick={() => setFilter(p)}
+              key={platform}
+              onClick={() => setFilter(platform)}
               className={`font-body text-xs uppercase tracking-[0.15em] px-4 py-2 border transition-colors ${
-                filter === p
+                filter === platform
                   ? "border-primary text-primary bg-primary/10"
                   : "border-border text-muted-foreground hover:border-primary/50"
               }`}
             >
-              {p}
+              {platform}
             </button>
           ))}
         </div>
       )}
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.map((embed, i) => (
+        {filtered.map((embed, index) => (
           <motion.div
             key={embed.id}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
+            transition={{ delay: index * 0.1 }}
             className="bg-card border border-border overflow-hidden group"
           >
             {embed.platform === "instagram" && getInstagramEmbedUrl(embed.embed_url) ? (
@@ -112,7 +112,6 @@ const EmbedGallery = ({ featuredOnly = false }: { featuredOnly?: boolean }) => {
                 />
               </div>
             ) : (
-              /* Static showcase card */
               <a
                 href={embed.embed_url}
                 target="_blank"
