@@ -1,13 +1,19 @@
 # Changelog
+Follows [Semantic Versioning](https://semver.org): MAJOR.MINOR.PATCH.
 
-## v1.0.0 — 2026-11-13 · "Period."
-- Wordmark `Amadivine.` has a bold full stop after the final E, spaced on purpose and cycling through the brand colours.
-- Brand kit PDF and case study added to the repo in `docs/brand/`.
-- README rewritten: project history, how the brand kit was used, prototype data setup, open backend decision.
+## v1.1.0 — 2026-11-13 (unreleased; tag the commit after this one is saved)
+- Control panel: on-device AI draft replies to booking requests, with owner approval required before sending.
+- Wordmark dot made smaller, tighter to the E and solid cream.
 
-## v0.2.0 — Pivot to Amadivine
-- Rebuilt from the TheGurlStylez template into Anna's site: coaching, languages, music.
-- Brand colours, fonts and photography taken from the brand kit.
+## v1.0.0 — 2026-11-13 · "Period." · `a2edfd9`
+- Wordmark `Amadivine.` with a bold "period." dot.
+- Brand kit PDF and case study in `docs/brand/`; README, changelog and release notes.
 
-## v0.1.0 — Remix baseline
-- Remixed TheGurlStylez template; fixed the missing login data.
+## v0.2.0 — Pivot to Amadivine · `8f50109`
+- Rebuilt from the TheGurlStylez template into Anna's site: coaching, languages, music, with brand colours, fonts and photos.
+
+## v0.1.1 — Login fix · `0719859`
+- Fixed the missing login data for the hidden admin route.
+
+## v0.1.0 — Remix baseline · `4e396b6`
+- Remixed the TheGurlStylez template.

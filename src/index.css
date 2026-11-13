@@ -116,14 +116,10 @@
 
   .period-dot {
     display: inline-block;
-    width: .34em; height: .34em;
-    margin-left: .1em;
+    width: .16em; height: .16em;
+    margin-left: .04em;
     border-radius: 9999px;
     background: hsl(var(--cream));
-    animation: period-cycle 4.5s ease-in-out infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .period-dot { animation: none; background: hsl(var(--sun)); }
   }
 
   .scrollbar-hide {
@@ -133,14 +129,6 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
-}
-
-@keyframes period-cycle {
-  0%, 18%   { background: hsl(var(--cream)); opacity: 1; transform: scale(1); }
-  28%       { opacity: 0; transform: scale(.4); }
-  38%, 58%  { background: hsl(var(--sun)); opacity: 1; transform: scale(1.12); }
-  68%       { opacity: 0; transform: scale(.4); }
-  78%, 100% { background: hsl(var(--orchid)); opacity: 1; transform: scale(1); }
 }
 
 html {

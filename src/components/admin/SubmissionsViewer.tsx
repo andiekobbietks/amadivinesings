@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import DraftReply from "./DraftReply";
 
 const SubmissionsViewer = () => {
   const { data: submissions, isLoading } = useQuery({
@@ -53,9 +54,10 @@ const SubmissionsViewer = () => {
                 )}
               </div>
               <div>
-                <span className="text-muted-foreground text-xs">Style Notes:</span>
+                <span className="text-muted-foreground text-xs">Message:</span>
                 <p className="font-body text-sm mt-1">{s.style_notes}</p>
               </div>
+              <DraftReply request={s} />
             </div>
           ))}
         </div>
