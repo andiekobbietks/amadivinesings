@@ -25,6 +25,12 @@ jobs:
         # Use npm install while reconciling the lockfile with the WebLLM dependency
         # added to package.json by the interrupted prototype work.
         run: npm install --no-audit --no-fund
+      - name: Upload reconciled npm lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: reconciled-package-lock
+          path: package-lock.json
+          if-no-files-found: error
       - name: Run unit tests
         run: npm test
       - name: Run ESLint
