@@ -24,7 +24,7 @@ const Admin = () => {
     <div className="min-h-screen bg-background flex">
       {/* Sidebar */}
       <aside className="w-64 border-r border-border bg-card p-6 flex flex-col">
-        <h1 className="font-display text-xl font-bold text-gold-gradient mb-8">TGS Admin</h1>
+        <h1 className="font-display text-xl font-bold text-gold-gradient mb-8">Amadivine Admin</h1>
         <nav className="flex-1 space-y-1">
           {tabs.map((t) => (
             <button

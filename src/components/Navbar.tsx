@@ -1,115 +1,48 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Instagram, Menu, X } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Link, NavLink as RLink } from "react-router-dom";
+
+const links = [
+  { label: "Coaching", to: "/coaching" },
+  { label: "Music", to: "/music" },
+  { label: "Story", to: "/about" },
+];
+
+const Wordmark = () => (
+  <Link to="/" className="display text-2xl tracking-wide text-cream">
+    Ama<span className="text-sun">divine</span>
+  </Link>
+);
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const links = [
-    { label: "About", href: "/about" },
-    { label: "Services", href: "#services" },
-    { label: "Book", href: "#book" },
-    { label: "Connect", href: "#connect" },
-  ];
-
+  const [open, setOpen] = useState(false);
+  const cls = ({ isActive }: { isActive: boolean }) =>
+    `rounded-full px-4 py-1.5 text-sm transition-colors ${isActive ? "bg-sun text-aubergine" : "hover:bg-sun hover:text-aubergine"}`;
   return (
-    <motion.nav
-      initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "bg-background/90 backdrop-blur-md border-b border-border" : ""
-      }`}
-    >
-      <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
-        <Link to="/" className="font-display text-xl font-bold text-gold-gradient">
-          TGS
-        </Link>
-
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) =>
-            l.href.startsWith("/") ? (
-              <Link
-                key={l.label}
-                to={l.href}
-                className="font-body text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors"
-              >
-                {l.label}
-              </Link>
-            ) : (
-              <a
-                key={l.label}
-                href={l.href}
-                className="font-body text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors"
-              >
-                {l.label}
-              </a>
-            )
-          )}
-          <a
-            href="https://www.instagram.com/thegurlstylez_/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-primary transition-colors"
-          >
-            <Instagram size={18} />
+    <nav className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <Wordmark />
+        <div className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
+            <RLink key={l.to} to={l.to} className={cls}>{l.label}</RLink>
+          ))}
+          <a href="/#book" className="ml-3 rounded-full bg-cream px-5 py-2 text-sm font-semibold text-aubergine hover:bg-sun-light">
+            Book a lesson
           </a>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-foreground"
-        >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+          {open ? <X /> : <Menu />}
         </button>
       </div>
-
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background border-b border-border overflow-hidden"
-          >
-            <div className="px-6 py-6 space-y-4">
-              {links.map((l) =>
-                l.href.startsWith("/") ? (
-                  <Link
-                    key={l.label}
-                    to={l.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="block font-body text-sm uppercase tracking-[0.2em] text-foreground hover:text-primary transition-colors"
-                  >
-                    {l.label}
-                  </Link>
-                ) : (
-                  <a
-                    key={l.label}
-                    href={l.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="block font-body text-sm uppercase tracking-[0.2em] text-foreground hover:text-primary transition-colors"
-                  >
-                    {l.label}
-                  </a>
-                )
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+      {open && (
+        <div className="space-y-1 border-t border-border px-5 py-4 md:hidden">
+          {links.map((l) => (
+            <RLink key={l.to} to={l.to} onClick={() => setOpen(false)} className="block py-2 display text-2xl">{l.label}</RLink>
+          ))}
+          <a href="/#book" onClick={() => setOpen(false)} className="block py-2 display text-2xl text-sun">Book a lesson</a>
+        </div>
+      )}
+    </nav>
   );
 };
 

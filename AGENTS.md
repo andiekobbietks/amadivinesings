@@ -1,0 +1,1 @@
+- Marketing copy lists (services, method pillars, stages, timeline) live in src/content/site.ts so pages and the booking form share one source.
