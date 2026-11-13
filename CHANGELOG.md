@@ -5,7 +5,7 @@ This project follows [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PAT
 ## v1.1.0 — in progress, not yet released
 - Add browser-local reply drafting to each booking request in the owner control panel, using WebLLM/WebGPU where supported and a deterministic template fallback.
 - Require an explicit owner approval and removal of every `[Anna to confirm]` placeholder before opening a pre-addressed email draft.
-- Harden reply prompts and tests; document device/browser constraints without promising that every Intel Iris Xe or 8 GB device can run the model.
+- Harden reply prompts and tests; document the model's approximately 879 MB GPU-memory requirement plus runtime overhead, without promising that every Intel Iris Xe or 8 GB device can run it.
 - Refine the Amadivine. full stop: smaller, close to the E, solid cream, with no colour cycling.
 - Update project and release documentation.
 
