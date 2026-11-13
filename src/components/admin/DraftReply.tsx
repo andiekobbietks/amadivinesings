@@ -87,9 +87,15 @@ const draftWithChromeAI = async (
     } finally {
       session.destroy?.();
     }
-  } catch {
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      onStatus("Gemini Nano was skipped.");
+      return null;
+    }
     onStatus("Chrome Gemini Nano could not start. Trying the WebGPU model instead…");
     return null;
+  } finally {
+    nativePromptAbortController = null;
   }
 };
 
@@ -196,11 +202,16 @@ const DraftReply = ({ request }: { request: BookingRequest }) => {
 
   const generate = async () => {
     setBusy(true);
+    skipToTemplateRef.current = false;
     setApproved(false);
     setStatus("Checking local AI options…");
 
     try {
       let generated = await draftWithChromeAI(request, setStatus);
+      if (skipToTemplateRef.current) {
+        setDraft(templateDraft(request));
+        return;
+      }
       if (!generated) {
         try {
           generated = await draftWithWebLLM(request, setStatus);
