@@ -3,6 +3,7 @@
 This project follows [Semantic Versioning](https://semver.org/) (MAJOR.MINOR.PATCH). Versions describe project milestones, not the current deployment status.
 
 ## v1.1.0 — in progress, not yet released
+- Replace the hidden keyboard knock with `amadivine2026` and reset the secondary owner-entry passphrase. This is a convenience gate only; Supabase authentication and the admin role remain the actual access controls.
 - Add browser-local reply drafting to each booking request in the owner control panel, using WebLLM/WebGPU where supported and a deterministic template fallback.
 - Require an explicit owner approval and removal of every `[Anna to confirm]` placeholder before opening a pre-addressed email draft.
 - Harden reply prompts and tests; document the model's approximately 879 MB GPU-memory requirement plus runtime overhead, without promising that every Intel Iris Xe or 8 GB device can run it.
