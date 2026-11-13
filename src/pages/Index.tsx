@@ -1,3 +1,4 @@
+import Wordmark from "@/components/Wordmark";
 import { Link } from "react-router-dom";
 import PageShell from "@/components/PageShell";
 import { Section } from "@/components/Section";
@@ -12,7 +13,7 @@ const Index = () => (
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-12">
         <div className="flex min-h-[380px] flex-col justify-end rounded-[var(--radius)] bg-plum p-7 md:col-span-8 md:min-h-[460px]">
           <p className="label-mono text-cream/70">(Singer · Vocal coach · Linguist)</p>
-          <h1 className="mt-3 text-[clamp(3.4rem,11vw,9rem)] text-cream">Ama<span className="text-sun">divine</span></h1>
+          <h1 className="mt-3 text-[clamp(3.4rem,11vw,9rem)]"><Wordmark /></h1>
         </div>
         <div className="overflow-hidden rounded-[var(--radius)] bg-cream md:col-span-4 md:row-span-2">
           <img src={portrait.url} alt="Anna, the artiste Amadivine, in purple braids and orange glasses" className="h-full min-h-[420px] w-full object-cover object-[50%_20%]" />

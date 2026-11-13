@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, NavLink as RLink } from "react-router-dom";
+import Wordmark from "./Wordmark";
 
 const links = [
   { label: "Coaching", to: "/coaching" },
@@ -8,9 +9,9 @@ const links = [
   { label: "Story", to: "/about" },
 ];
 
-const Wordmark = () => (
-  <Link to="/" className="display text-2xl tracking-wide text-cream">
-    Ama<span className="text-sun">divine</span>
+const Logo = () => (
+  <Link to="/" aria-label="Amadivine home">
+    <Wordmark className="text-2xl tracking-wide" />
   </Link>
 );
 
@@ -21,7 +22,7 @@ const Navbar = () => {
   return (
     <nav className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-        <Wordmark />
+        <Logo />
         <div className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <RLink key={l.to} to={l.to} className={cls}>{l.label}</RLink>

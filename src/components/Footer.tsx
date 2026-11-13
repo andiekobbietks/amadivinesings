@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
+import Wordmark from "./Wordmark";
 
 const Footer = () => (
   <footer className="border-t border-border px-5 py-16">
     <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
       <div>
-        <p className="display text-5xl text-cream">Ama<span className="text-sun">divine</span></p>
+        <p><Wordmark className="text-5xl" /></p>
         <p className="mt-3 text-sm text-muted-foreground">Singer. Vocal coach. Linguist. <br />"Don't wait for perfect. Take the leap."</p>
       </div>
       <div className="space-y-2 text-sm">
