@@ -80,7 +80,7 @@ Booking details are read by the authenticated admin interface and passed to the 
 
 ## On-device AI providers
 
-The booking-reply assistant prefers Chrome's built-in Prompt API (Gemini Nano) when the browser exposes it, then falls back to the existing WebLLM Llama 3.2 1B WebGPU model, and finally to a deterministic local template. It does not use a hosted AI inference fallback. Provider limitations, privacy boundaries and a repeatable model benchmark plan are documented in [docs/ai/ON_DEVICE_AI.md](docs/ai/ON_DEVICE_AI.md). Gemini Nano is not available on every Chrome/device combination, and this small local-model stack does not claim parity with a large hosted Gemini model.
+The booking-reply assistant prefers Chrome's built-in Prompt API (Gemini Nano) when the browser exposes it, then falls back to the existing WebLLM Llama 3.2 1B WebGPU model, and finally to a deterministic local template. A separate **Test LiteRT-LM (experimental)** control lets the owner explicitly benchmark Google's browser LLM runtime with Gemma 4 E2B; it is not automatically downloaded or inserted into the fallback chain because of its larger memory and model-download requirements. No hosted inference fallback is used. Provider limitations, privacy boundaries and a repeatable model benchmark plan are documented in [docs/ai/ON_DEVICE_AI.md](docs/ai/ON_DEVICE_AI.md). Gemini Nano is not available on every Chrome/device combination, and these local models do not claim parity with a large hosted Gemini model.
 
 ## Owner access (prototype)
 
