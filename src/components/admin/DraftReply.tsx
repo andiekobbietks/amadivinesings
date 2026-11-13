@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
-// WebLLM uses WebGPU in the browser. It does not use OpenVINO or a hosted AI API.
+// This model is in WebLLM's prebuilt model list and runs through WebGPU, not OpenVINO.
 const MODEL = "Llama-3.2-1B-Instruct-q4f16_1-MLC";
 let enginePromise: Promise<MLCEngine> | null = null;
 
@@ -88,10 +88,13 @@ const DraftReply = ({ request }: { request: BookingRequest }) => {
       </Button>
 
       <p className="text-xs text-muted-foreground">
-        On-device AI is an optional enhancement. It requires a compatible WebGPU browser and
-        sufficient graphics memory and system resources. The first use downloads model files
-        (potentially hundreds of MB or more); allow time, storage and memory. Chrome or Edge
-        on a supported device is recommended. If it cannot run, this tool uses a local template.
+        On-device AI is optional. This model requires about 879 MB of GPU memory before browser
+        and runtime overhead; integrated graphics share system memory. Your available memory,
+        browser and driver must be sufficient. The first use downloads model files (hundreds of
+        MB or more). An 8 GB laptop or Intel Iris Xe is not guaranteed to run it, and a snapshot
+        showing only 570 MB free is below the model's stated GPU-memory requirement. Use a
+        supported, up-to-date Chrome or Edge browser on a secure origin. If it cannot run, a
+        local template is used instead.
       </p>
 
       {status && <p role="status" className="text-xs text-muted-foreground">{status}</p>}
