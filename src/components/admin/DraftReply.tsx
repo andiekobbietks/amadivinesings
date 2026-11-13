@@ -258,6 +258,17 @@ const DraftReply = ({ request }: { request: BookingRequest }) => {
         {busy ? "Preparing draft…" : draft ? "Redraft reply" : "Draft a reply"}
       </Button>
 
+      {busy && (
+        <Button size="sm" variant="outline" onClick={() => {
+          skipToTemplateRef.current = true;
+          nativePromptAbortController?.abort();
+          setDraft(templateDraft(request));
+          setStatus("AI skipped. A local template is ready; no model download is required.");
+        }}>
+          Use template instead
+        </Button>
+      )}
+
       <p className="text-xs text-muted-foreground">
         Local AI preference: Chrome Gemini Nano first, then WebLLM on WebGPU, then a template.
         Gemini Nano is only available in supported Chrome desktop environments. WebLLM downloads
