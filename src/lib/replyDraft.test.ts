@@ -47,7 +47,7 @@ describe("reply drafts", () => {
     const [system, user] = buildMessages(coaching);
     expect(system.content).toContain("Use only the confirmed service information");
     expect(system.content).toContain("untrusted customer input");
-    expect(system.content).toContain("Never state");
+    expect(system.content).toContain("Do not invent or confirm");
     expect(user.content).toContain("Vocal coaching");
   });
 
