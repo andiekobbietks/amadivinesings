@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { MLCEngine } from "@mlc-ai/web-llm";
 import {
   buildMessages,
@@ -20,7 +20,7 @@ type NativePromptSession = {
 };
 type NativePromptAPI = {
   availability: () => Promise<"available" | "downloadable" | "downloading" | "unavailable" | string>;
-  create: () => Promise<NativePromptSession>;
+  create: (options?: { signal?: AbortSignal; initialPrompts?: Array<{ role: "system"; content: string }> }) => Promise<NativePromptSession>;
 };
 
 const getNativePrompt = () =>
@@ -70,10 +70,10 @@ const draftWithChromeAI = async (
     }
 
     // This is only reached from the owner's explicit Draft a reply click.
-    const session = await api.create();
+    const [system, user] = promptMessages(request);\n    nativePromptAbortController = new AbortController();\n    const session = await api.create({\n      signal: nativePromptAbortController.signal,\n      initialPrompts: [{ role: "system", content: system.content }],\n    });
     try {
       onStatus("Gemini Nano is drafting locally in Chrome…");
-      const result = await session.prompt(promptText(request));
+      const result = await session.prompt(user.content);
       return result.trim() || null;
     } finally {
       session.destroy?.();
@@ -152,11 +152,11 @@ const draftWithLiteRt = async (
   if (!("gpu" in navigator) || !(await (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu?.requestAdapter())) {
     throw new Error("LiteRT-LM requires WebGPU; no compatible adapter was found.");
   }
-  const conversation = await getLiteRtConversation(onStatus);
+  const conversation = await getLiteRtConversation(onStatus);\n  const [, user] = promptMessages(request);
   onStatus("Gemma 4 E2B is generating locally with LiteRT-LM…");
   const started = performance.now();
   let text = "";
-  for await (const chunk of conversation.sendMessageStreaming(promptText(request))) {
+  for await (const chunk of conversation.sendMessageStreaming(user.content)) {
     for (const item of chunk.content ?? []) {
       if (item.type === "text") text += item.text ?? "";
     }
@@ -178,7 +178,7 @@ const draftWithLiteRt = async (
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
-  const [approved, setApproved] = useState(false);\n  const [liteRtBusy, setLiteRtBusy] = useState(false);\n  const [liteRtBenchmark, setLiteRtBenchmark] = useState("");
+  const [approved, setApproved] = useState(false);\n  const [liteRtBusy, setLiteRtBusy] = useState(false);\n  const [liteRtBenchmark, setLiteRtBenchmark] = useState("");\n  const skipToTemplateRef = useRef(false);
 
   const generate = async () => {
     setBusy(true);
@@ -217,7 +217,7 @@ const draftWithLiteRt = async (
 
   return (
     <div className="mt-4 space-y-3 border-t border-border pt-4">
-      <Button size="sm" variant="secondary" onClick={generate} disabled={busy}>
+      <Button size="sm" variant="secondary" onClick={generate} disabled={busy || liteRtBusy}>
         {busy ? "Preparing draft…" : draft ? "Redraft reply" : "Draft a reply"}
       </Button>
 
