@@ -116,8 +116,8 @@
 
   .period-dot {
     display: inline-block;
-    width: .16em; height: .16em;
-    margin-left: .04em;
+    width: .18em; height: .18em;
+    margin-left: .035em;
     border-radius: 9999px;
     background: hsl(var(--cream));
   }
