@@ -16,7 +16,7 @@ This project uses [Semantic Versioning](https://semver.org/) for named milestone
 | `v0.1.1` | `0719859` | Login-data fix for the hidden owner area |
 | `v0.2.0` | `8f50109` | Repositioned and rebuilt as Anna's Amadivine website |
 | `v1.0.0` | `3319552` | “Period.” brand milestone, source documents, README, release notes and project North Star |
-| `v1.1.0` | To be assigned after validation | Booking reply drafts, explicit approval gate, and refined wordmark dot |
+| `v1.1.0` | To be assigned after validation | Booking reply drafts, explicit approval gate, refined wordmark dot, and owner-entry access update |
 
 ### Why the v1.0.0 checkpoint is 3319552
 
@@ -77,6 +77,10 @@ The backend boundary is intentionally concentrated in the booking form, authenti
 The admin reply helper uses WebLLM and WebGPU to run a small language model on the owner's device when the browser and graphics adapter support it. It does not call a hosted generative-AI API. The model files must be downloaded the first time. The selected Llama 3.2 1B q4f16_1 model is listed by WebLLM as requiring about 879 MB of GPU memory before browser/runtime overhead. Integrated graphics share system memory, so performance and compatibility are not guaranteed on every 8 GB laptop or Intel Iris Xe configuration. A device showing only about 570 MB free memory is below that stated GPU-memory requirement. WebLLM uses WebGPU, not OpenVINO. If WebGPU or model initialisation fails, the app creates a deterministic text template instead.
 
 Booking details are read by the authenticated admin interface and passed to the local model in the browser. The model files are downloaded separately; the booking content is not sent to an external AI inference service by this feature. The reply is only a draft. Anna must edit/review it, resolve every `[Anna to confirm]` marker and explicitly approve before the browser opens a pre-addressed `mailto:` message in her email application. The website does not send the email itself.
+
+## Owner access (prototype)
+
+The hidden keyboard knock is `amadivine2026`. It opens the `/e` gate. The secondary gate passphrase is currently `AmaDivine!Voice-2026-Period`. After passing that gate, sign in with the authorised owner's Supabase email/password; the account must have the `admin` role. The keyboard knock and client-side passphrase are concealment/convenience only, not security boundaries: their logic and password hash ship in browser code and can be inspected or bypassed. Protect real access with Supabase authentication, server-side policies/RLS and the admin-role check. Change the gate passphrase by generating a new SHA-256 digest and updating `HASH` in `src/pages/Gate.tsx`; never reuse the owner's Supabase password.
 
 ## Pages and routes
 
