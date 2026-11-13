@@ -44,7 +44,11 @@ const getEngine = (onProgress: (message: string) => void) => {
 
 const promptText = (request: BookingRequest) => {
   const [system, user] = buildMessages(request);
-  return `${system.content}\n\n${user.content}\n\nReturn only the email body. Never invent prices, dates or availability.`;
+  return `${system.content}
+
+${user.content}
+
+Return only the email body. Never invent prices, dates or availability.`;
 };
 
 /** Chrome's native Prompt API uses Gemini Nano locally when the browser exposes it. */
@@ -71,7 +75,11 @@ const draftWithChromeAI = async (
 
     // This is only reached from the owner's explicit Draft a reply click.
     const [system, user] = promptMessages(request);
-    nativePromptAbortController = new AbortController();\n    const session = await api.create({\n      signal: nativePromptAbortController.signal,\n      initialPrompts: [{ role: "system", content: system.content }],\n    });
+    nativePromptAbortController = new AbortController();
+    const session = await api.create({
+      signal: nativePromptAbortController.signal,
+      initialPrompts: [{ role: "system", content: system.content }],
+    });
     try {
       onStatus("Gemini Nano is drafting locally in Chrome…");
       const result = await session.prompt(user.content);
@@ -153,7 +161,8 @@ const draftWithLiteRt = async (
   if (!("gpu" in navigator) || !(await (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu?.requestAdapter())) {
     throw new Error("LiteRT-LM requires WebGPU; no compatible adapter was found.");
   }
-  const conversation = await getLiteRtConversation(onStatus);\n  const [, user] = promptMessages(request);
+  const conversation = await getLiteRtConversation(onStatus);
+  const [, user] = promptMessages(request);
   onStatus("Gemma 4 E2B is generating locally with LiteRT-LM…");
   const started = performance.now();
   let text = "";
@@ -175,13 +184,15 @@ const draftWithLiteRt = async (
   ].filter(Boolean).join(" · ");
   return { text: text.trim(), benchmark };
 };
-\nconst DraftReply = ({ request }: { request: BookingRequest }) => {
+
+const DraftReply = ({ request }: { request: BookingRequest }) => {
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [approved, setApproved] = useState(false);
   const [liteRtBusy, setLiteRtBusy] = useState(false);
-  const [liteRtBenchmark, setLiteRtBenchmark] = useState("");\n  const skipToTemplateRef = useRef(false);
+  const [liteRtBenchmark, setLiteRtBenchmark] = useState("");
+  const skipToTemplateRef = useRef(false);
 
   const generate = async () => {
     setBusy(true);
@@ -212,13 +223,20 @@ const draftWithLiteRt = async (
     }
   };
 
-  const testLiteRt = async () => {\n    setLiteRtBusy(true);
+  const testLiteRt = async () => {
+    setLiteRtBusy(true);
     setApproved(false);
     setLiteRtBenchmark("");
     setStatus("Preparing the experimental LiteRT-LM route…");
     try {
-      const result = await draftWithLiteRt(request, setStatus);\n      if (!result.text) throw new Error("LiteRT-LM returned an empty response.");\n      setDraft(requireConfirmationPlaceholder(result.text));\n      setLiteRtBenchmark(result.benchmark);\n      setStatus("LiteRT-LM completed locally. Review the draft and benchmark; no booking text was sent to an inference API.");\n    } catch (error) {
-      setStatus(error instanceof Error ? `LiteRT-LM could not run: ${error.message}` : "LiteRT-LM could not run on this device.");\n    } finally {
+      const result = await draftWithLiteRt(request, setStatus);
+      if (!result.text) throw new Error("LiteRT-LM returned an empty response.");
+      setDraft(requireConfirmationPlaceholder(result.text));
+      setLiteRtBenchmark(result.benchmark);
+      setStatus("LiteRT-LM completed locally. Review the draft and benchmark; no booking text was sent to an inference API.");
+    } catch (error) {
+      setStatus(error instanceof Error ? `LiteRT-LM could not run: ${error.message}` : "LiteRT-LM could not run on this device.");
+    } finally {
       setLiteRtBusy(false);
     }
   };
