@@ -70,7 +70,8 @@ const draftWithChromeAI = async (
     }
 
     // This is only reached from the owner's explicit Draft a reply click.
-    const [system, user] = promptMessages(request);\n    nativePromptAbortController = new AbortController();\n    const session = await api.create({\n      signal: nativePromptAbortController.signal,\n      initialPrompts: [{ role: "system", content: system.content }],\n    });
+    const [system, user] = promptMessages(request);
+    nativePromptAbortController = new AbortController();\n    const session = await api.create({\n      signal: nativePromptAbortController.signal,\n      initialPrompts: [{ role: "system", content: system.content }],\n    });
     try {
       onStatus("Gemini Nano is drafting locally in Chrome…");
       const result = await session.prompt(user.content);
@@ -178,7 +179,9 @@ const draftWithLiteRt = async (
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
-  const [approved, setApproved] = useState(false);\n  const [liteRtBusy, setLiteRtBusy] = useState(false);\n  const [liteRtBenchmark, setLiteRtBenchmark] = useState("");\n  const skipToTemplateRef = useRef(false);
+  const [approved, setApproved] = useState(false);
+  const [liteRtBusy, setLiteRtBusy] = useState(false);
+  const [liteRtBenchmark, setLiteRtBenchmark] = useState("");\n  const skipToTemplateRef = useRef(false);
 
   const generate = async () => {
     setBusy(true);
@@ -209,7 +212,18 @@ const draftWithLiteRt = async (
     }
   };
 
-  const testLiteRt = async () => {\n    setLiteRtBusy(true);\n    setApproved(false);\n    setLiteRtBenchmark("");\n    setStatus("Preparing the experimental LiteRT-LM route…");\n    try {\n      const result = await draftWithLiteRt(request, setStatus);\n      if (!result.text) throw new Error("LiteRT-LM returned an empty response.");\n      setDraft(requireConfirmationPlaceholder(result.text));\n      setLiteRtBenchmark(result.benchmark);\n      setStatus("LiteRT-LM completed locally. Review the draft and benchmark; no booking text was sent to an inference API.");\n    } catch (error) {\n      setStatus(error instanceof Error ? `LiteRT-LM could not run: ${error.message}` : "LiteRT-LM could not run on this device.");\n    } finally {\n      setLiteRtBusy(false);\n    }\n  };\n\n  const canSend = canOpenReply(request, draft, approved);
+  const testLiteRt = async () => {\n    setLiteRtBusy(true);
+    setApproved(false);
+    setLiteRtBenchmark("");
+    setStatus("Preparing the experimental LiteRT-LM route…");
+    try {
+      const result = await draftWithLiteRt(request, setStatus);\n      if (!result.text) throw new Error("LiteRT-LM returned an empty response.");\n      setDraft(requireConfirmationPlaceholder(result.text));\n      setLiteRtBenchmark(result.benchmark);\n      setStatus("LiteRT-LM completed locally. Review the draft and benchmark; no booking text was sent to an inference API.");\n    } catch (error) {
+      setStatus(error instanceof Error ? `LiteRT-LM could not run: ${error.message}` : "LiteRT-LM could not run on this device.");\n    } finally {
+      setLiteRtBusy(false);
+    }
+  };
+
+  const canSend = canOpenReply(request, draft, approved);
   const openEmailDraft = () => {
     if (!canOpenReply(request, draft, approved)) return;
     window.location.href = mailtoFor(request, draft);
