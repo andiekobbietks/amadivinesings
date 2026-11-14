@@ -1,4 +1,5 @@
 import PageShell from "@/components/PageShell";
+import TikTokPerformances from "@/components/TikTokPerformances";
 import { Section } from "@/components/Section";
 import { stages } from "@/content/site";
 import strip from "@/assets/anna-stages-strip.jpg.asset.json";
@@ -21,6 +22,7 @@ const Music = () => (
         ))}
       </div>
     </Section>
+    <TikTokPerformances />
     <Section label="Book Amadivine" title="Sing at your event">
       <div className="grid gap-4 md:grid-cols-2">
         <ul className="space-y-3">
