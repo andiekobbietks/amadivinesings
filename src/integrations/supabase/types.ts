@@ -17,16 +17,17 @@ export type Database = {
       services: {
         Row: {
           created_at: string
-          features: Json
+          features: NonNullable<Json>
           id: string
           price: string
           sort_order: number
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           price: string
           sort_order?: number
@@ -35,7 +36,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          features?: Json
+          features?: NonNullable<Json>
           id?: string
           price?: string
           sort_order?: number
@@ -52,6 +53,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content_key: string
           content_type?: string
@@ -81,6 +83,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           embed_type?: string
@@ -118,6 +121,7 @@ export type Database = {
           service: string
           style_notes: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -146,6 +150,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
