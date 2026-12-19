@@ -1,4 +1,5 @@
 import PageShell from "@/components/PageShell";
+import { Link } from "react-router-dom";
 import TikTokPerformances from "@/components/TikTokPerformances";
 import { Section } from "@/components/Section";
 import { stages } from "@/content/site";
@@ -10,6 +11,7 @@ const Music = () => (
   <PageShell>
     <Section label="Music & performances" title={<>Am a diva. <span className="text-sun">I am divine.</span></>}>
       <p className="max-w-2xl text-lg text-muted-foreground">Amadivine is the stage name of Anna: bold colour, big voice, and faith at the centre. Gospel, worship and soul, sung with joy and no apology for taking up space.</p>
+      <Link to="/events" className="mt-6 inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 font-semibold text-sun hover:bg-card">Explore events & live experiences →</Link>
       <div className="mt-10 overflow-hidden rounded-[var(--radius)] bg-cream"><img src={strip.url} alt="Logos of stages Anna has performed on" className="w-full" /></div>
     </Section>
     <Section label="Featured on" title="Stages & choirs">

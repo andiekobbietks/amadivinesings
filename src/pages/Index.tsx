@@ -4,6 +4,7 @@ import PageShell from "@/components/PageShell";
 import { Section } from "@/components/Section";
 import ServiceGrid from "@/components/ServiceGrid";
 import BookingForm from "@/components/BookingForm";
+import EventsInvitation from "@/components/EventsInvitation";
 import { pillars, stages } from "@/content/site";
 import portrait from "@/assets/anna-portrait.jpg.asset.json";
 
@@ -30,6 +31,8 @@ const Index = () => (
         </div>
       </div>
     </section>
+
+    <EventsInvitation />
 
     <Section label="What we can work on" title={<>Lessons & <span className="text-sun">bookings</span></>}>
       <ServiceGrid />

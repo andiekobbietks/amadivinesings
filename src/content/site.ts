@@ -49,3 +49,40 @@ export const timeline = [
   { k: "Stages", t: "Proms & BGT", b: "BBC Gospel Proms, Britain's Got Talent, UGCY." },
   { k: "Today", t: "Amadivine", b: "Vocal studies, coaching, and taking the leap." },
 ];
+
+export const eventCategories = [
+  { key: "all", label: "All experiences" },
+  { key: "performance", label: "Performances" },
+  { key: "workshop", label: "Workshops" },
+] as const;
+
+export type EventCategory = "performance" | "workshop";
+export type SiteEvent = {
+  id: string;
+  title: string;
+  category: EventCategory;
+  description: string;
+  location: string;
+  startDate?: string; // ISO date, YYYY-MM-DD; omit for undated career highlights.
+  endDate?: string;
+  ticketUrl?: string; // Only confirmed https links supplied by Anna.
+};
+
+// No public dates have been confirmed. Add only Anna-approved events here.
+export const scheduledEvents: SiteEvent[] = [];
+
+export const eventHighlights: SiteEvent[] = stages.map((stage, index) => ({
+  id: `stage-${index}`,
+  title: stage.name,
+  category: /workshop|academy/i.test(stage.name) ? "workshop" : "performance",
+  location: stage.note,
+  description: stage.name === "Britain's Got Talent"
+    ? "Anna’s experience includes working as a backing vocalist on Britain’s Got Talent."
+    : `${stage.name} is part of Anna’s musical journey. ${stage.note}.`,
+}));
+
+export const eventHostingOptions = [
+  "Church services & worship nights",
+  "Weddings & celebrations",
+  "Concerts & community events",
+] as const;

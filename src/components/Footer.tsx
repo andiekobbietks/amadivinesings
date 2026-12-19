@@ -12,6 +12,7 @@ const Footer = () => (
         <p className="label-mono text-muted-foreground">Explore</p>
         <Link to="/coaching" className="block hover:text-sun">Coaching & courses</Link>
         <Link to="/music" className="block hover:text-sun">Music & performances</Link>
+        <Link to="/events" className="block hover:text-sun">Events & live experiences</Link>
         <Link to="/about" className="block hover:text-sun">Anna's story</Link>
         <a href="/#book" className="block hover:text-sun">Book</a>
       </div>

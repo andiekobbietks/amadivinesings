@@ -6,6 +6,7 @@ import Wordmark from "./Wordmark";
 const links = [
   { label: "Coaching", to: "/coaching" },
   { label: "Music", to: "/music" },
+  { label: "Events", to: "/events" },
   { label: "Story", to: "/about" },
 ];
 
