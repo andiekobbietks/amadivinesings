@@ -9,6 +9,7 @@ import About from "./pages/About";
 import Coaching from "./pages/Coaching";
 import Music from "./pages/Music";
 import Events from "./pages/Events";
+import Studio from "./pages/Studio";
 import Gate from "./pages/Gate";
 import SecretKnock from "./components/SecretKnock";
 import NotFound from "./pages/NotFound";
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/coaching" element={<Coaching />} />
             <Route path="/music" element={<Music />} />
             <Route path="/events" element={<Events />} />
+            <Route path="/studio" element={<Studio />} />
             <Route path="/e" element={<Gate />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

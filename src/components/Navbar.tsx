@@ -8,6 +8,7 @@ const links = [
   { label: "Music", to: "/music" },
   { label: "Events", to: "/events" },
   { label: "Story", to: "/about" },
+  { label: "Studio · Soon", to: "/studio" },
 ];
 
 const Logo = () => (

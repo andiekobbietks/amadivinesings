@@ -174,3 +174,57 @@ html {
   html { scroll-behavior: auto; }
   .event-card, .event-button, .event-button-outline { transition: none; }
 }
+
+@layer components {
+  .companion-phone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 290px;
+    min-width: 290px;
+    min-height: 596px;
+    overflow: hidden;
+    border: 7px solid hsl(var(--ink));
+    border-radius: 44px;
+    background: hsl(var(--background));
+    box-shadow: 0 0 0 1px hsl(var(--cream) / .3), 0 32px 70px hsl(var(--ink) / .5), inset 0 0 0 1px hsl(var(--cream) / .12);
+  }
+  .phone-island {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 76px;
+    height: 20px;
+    transform: translateX(-50%);
+    border-radius: 20px;
+    background: hsl(var(--ink));
+  }
+  .companion-halo {
+    position: absolute;
+    inset: 12% -5%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, hsl(var(--orchid) / .45), hsl(var(--plum) / .1) 60%, transparent 72%);
+  }
+  .pitch-orbit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 172px;
+    height: 172px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 7px solid hsl(var(--sun));
+    border-right-color: hsl(var(--plum));
+    border-bottom-color: hsl(var(--plum));
+    border-radius: 50%;
+    box-shadow: 0 0 32px hsl(var(--sun) / .12);
+  }
+  .companion-page button { transition: transform .2s, background-color .2s; }
+  .companion-page button:active { transform: scale(.97); }
+  @media (max-width: 360px) {
+    .companion-phone { min-width: 260px; width: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .companion-page button { transition: none; }
+  }
+}
