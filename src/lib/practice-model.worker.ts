@@ -23,7 +23,7 @@ self.onmessage = async ({ data }) => {
       const prompt = processor.apply_chat_template([
         { role: 'system', content: 'You are an experimental vocal-practice companion. Give concise supportive suggestions. Audio/video cannot diagnose vocal health, strain, breath support or correct technique. Never claim validated assessments or medical advice. If discomfort is mentioned, advise stopping and seeking qualified guidance. Describe observable evidence and uncertainty. Never invent observations.' },
         { role: 'user', content },
-      ], { add_generation_prompt: true, enable_thinking: false });
+      ], { add_generation_prompt: true });
       const image = data.image ? await RawImage.fromURL(data.image) : null;
       const inputs = await processor(prompt, image, data.audio || null, { add_special_tokens: false });
       await model.generate({ ...inputs, max_new_tokens: 384, do_sample: false,
