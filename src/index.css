@@ -180,10 +180,14 @@ html {
     position: relative;
     display: flex;
     flex-direction: column;
-    width: 290px;
-    min-width: 290px;
-    min-height: 680px;
+    /* Keep the outer device at a modern iPhone-like 9:19.5 ratio. */
+    width: min(300px, 78vw);
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 9 / 19.5;
     overflow: hidden;
+    flex: 0 0 auto;
     border: 7px solid hsl(var(--ink));
     border-radius: 44px;
     background: hsl(var(--background));
@@ -229,7 +233,7 @@ html {
   .companion-page button { transition: transform .2s, background-color .2s; }
   .companion-page button:active { transform: scale(.97); }
   @media (max-width: 360px) {
-    .companion-phone { min-width: 260px; width: 260px; }
+    .companion-phone { width: min(260px, 82vw); min-width: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .companion-page button { transition: none; }
@@ -240,7 +244,15 @@ html {
   .phone-island.island-active { width: 126px; height: 28px; }
   .phone-preview-banner { margin: 0 12px 18px; padding: 7px 12px; border: 1px solid hsl(var(--border)); border-radius: 10px; font-size: 9px; background: hsl(var(--ink) / .6); }
   .phone-preview-banner span { display: block; margin-top: 2px; color: hsl(var(--muted-foreground)); font-size: 7px; }
-  .phone-content { animation: phone-screen-in .25s ease-out; }
+  .phone-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    animation: phone-screen-in .25s ease-out;
+  }
+  .phone-content::-webkit-scrollbar { display: none; }
   .island-wave { display: flex; align-items: center; gap: 2px; height: 15px; }
   .island-wave i { display: block; width: 2px; height: 12px; background: currentColor; border-radius: 2px; animation: phone-wave .6s ease-in-out infinite alternate; }
   .phone-wave-bar { animation: phone-wave .7s ease-in-out infinite alternate; transform-origin: center; }
