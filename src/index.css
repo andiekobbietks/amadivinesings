@@ -188,6 +188,7 @@ html {
     aspect-ratio: 9 / 19.5;
     overflow: hidden;
     flex: 0 0 auto;
+    align-self: flex-start;
     border: 7px solid hsl(var(--ink));
     border-radius: 44px;
     background: hsl(var(--background));
